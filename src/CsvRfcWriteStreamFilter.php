@@ -15,13 +15,13 @@ namespace Ajgl\Csv\Rfc;
 
 class CsvRfcWriteStreamFilter extends \php_user_filter
 {
-    const FILTERNAME_DEFAULT = 'csv.rfc.write';
+    public const FILTERNAME_DEFAULT = 'csv.rfc.write';
 
-    private $filternameEnclosure = '"';
+    private string $filternameEnclosure = '"';
 
     public static function register(string $filtername = self::FILTERNAME_DEFAULT): bool
     {
-        return stream_filter_register($filtername, 'Ajgl\Csv\Rfc\CsvRfcWriteStreamFilter');
+        return stream_filter_register($filtername, self::class);
     }
 
     public function onCreate(): bool
@@ -33,7 +33,7 @@ class CsvRfcWriteStreamFilter extends \php_user_filter
 
     private function extractEnclosureFromFilternameIfAvailable(): void
     {
-        if (\strlen($this->filtername) === \strlen(self::FILTERNAME_DEFAULT) + 2 && 0 === strpos($this->filtername, self::FILTERNAME_DEFAULT.'.')) {
+        if (\strlen($this->filtername) === \strlen(self::FILTERNAME_DEFAULT) + 2 && str_starts_with($this->filtername, self::FILTERNAME_DEFAULT . '.')) {
             $this->filternameEnclosure = substr($this->filtername, -1);
         }
     }
@@ -46,6 +46,7 @@ class CsvRfcWriteStreamFilter extends \php_user_filter
      *
      * @return int
      */
+    #[\ReturnTypeWillChange]
     public function filter($in, $out, &$consumed, $closing)
     {
         $enclosure = $this->resolveEnclosure();

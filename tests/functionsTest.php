@@ -27,11 +27,11 @@ class functionsTest extends TestCase
 
         $this->assertEquals(
             $expected,
-            Rfc\str_getcsv('"Hello,World!",Hello;World!,"Hello\""World\""!","Hello\\\'World\\\'!","Hello'."\n".'World!"'."\n")
+            Rfc\str_getcsv('"Hello,World!",Hello;World!,"Hello\""World\""!","Hello\\\'World\\\'!","Hello' . "\n" . 'World!"' . "\n")
         );
         $this->assertEquals(
             $expected,
-            Rfc\str_getcsv('Hello,World!;"Hello;World!";"Hello\""World\""!";"Hello\\\'World\\\'!";"Hello'."\n".'World!"'."\n", ';')
+            Rfc\str_getcsv('Hello,World!;"Hello;World!";"Hello\""World\""!";"Hello\\\'World\\\'!";"Hello' . "\n" . 'World!"' . "\n", ';')
         );
         $this->assertEquals(
             $expected,
@@ -44,7 +44,7 @@ class functionsTest extends TestCase
         $expected = ['Hello,World!', 'Hello;World!', 'Hello\"World\"!', "Hello\'World\'!", "Hello\nWorld!"];
 
         $fp = fopen('php://temp', 'w+');
-        fwrite($fp, '"Hello,World!",Hello;World!,"Hello\""World\""!","Hello\\\'World\\\'!","Hello'."\n".'World!"'."\n");
+        fwrite($fp, '"Hello,World!",Hello;World!,"Hello\""World\""!","Hello\\\'World\\\'!","Hello' . "\n" . 'World!"' . "\n");
         rewind($fp);
         $this->assertEquals(
             $expected,
@@ -52,7 +52,7 @@ class functionsTest extends TestCase
         );
 
         $fp = fopen('php://temp', 'w+');
-        fwrite($fp, 'Hello,World!;"Hello;World!";"Hello\""World\""!";"Hello\\\'World\\\'!";"Hello'."\n".'World!"'."\n");
+        fwrite($fp, 'Hello,World!;"Hello;World!";"Hello\""World\""!";"Hello\\\'World\\\'!";"Hello' . "\n" . 'World!"' . "\n");
         rewind($fp);
         $this->assertEquals(
             $expected,
@@ -76,7 +76,7 @@ class functionsTest extends TestCase
         Rfc\fputcsv($fp, $fields);
         rewind($fp);
         $this->assertEquals(
-            '"Hello,World!",Hello;World!,"Hello\""World\""!","Hello\\\'World\\\'!","Hello'."\n".'World!"'."\n",
+            '"Hello,World!",Hello;World!,"Hello\""World\""!","Hello\\\'World\\\'!","Hello' . "\n" . 'World!"' . "\n",
             fread($fp, 4096)
         );
 
@@ -84,7 +84,7 @@ class functionsTest extends TestCase
         Rfc\fputcsv($fp, $fields, ';');
         rewind($fp);
         $this->assertEquals(
-            'Hello,World!;"Hello;World!";"Hello\""World\""!";"Hello\\\'World\\\'!";"Hello'."\n".'World!"'."\n",
+            'Hello,World!;"Hello;World!";"Hello\""World\""!";"Hello\\\'World\\\'!";"Hello' . "\n" . 'World!"' . "\n",
             fread($fp, 4096)
         );
 
@@ -105,7 +105,7 @@ class functionsTest extends TestCase
         $result = Rfc\fputcsv($fp, $fields);
         rewind($fp);
         $this->assertEquals(
-            'a'."\n",
+            'a' . "\n",
             fread($fp, 4096)
         );
         $this->assertEquals(2, $result);

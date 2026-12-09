@@ -20,7 +20,7 @@ class SplTempFileObject extends \SplTempFileObject
 {
     use SplFileObjectTrait;
 
-    public function __construct(int $max_memory = null)
+    public function __construct(?int $max_memory = null)
     {
         if (null === $max_memory) {
             parent::__construct();

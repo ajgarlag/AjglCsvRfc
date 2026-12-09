@@ -20,7 +20,7 @@ use Ajgl\Csv\Rfc\Spl\SplTempFileObject;
  */
 class SplTempFileObjectTest extends AbstractSplFileObjectTest
 {
-    protected function buildFileObject()
+    protected function buildFileObject(): SplTempFileObject
     {
         return new SplTempFileObject();
     }
