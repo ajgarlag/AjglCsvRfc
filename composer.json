@@ -29,13 +29,18 @@
         "phpstan/phpstan": "^2.4"
     },
     "scripts": {
-        "fix-cs": [
-            "@php-cs-fixer"
+        "ci": [
+            "@php vendor/bin/rector process --dry-run --ansi",
+            "@php vendor/bin/php-cs-fixer fix --dry-run --ansi",
+            "@test"
         ],
-        "php-cs-fixer": "vendor/bin/php-cs-fixer fix --ansi",
-        "phpunit": "vendor/bin/phpunit --colors=always",
+        "fix-cs": [
+            "@php vendor/bin/rector process --ansi",
+            "@php vendor/bin/php-cs-fixer fix --ansi"
+        ],
         "test": [
-            "@phpunit"
+            "@php vendor/bin/phpstan --ansi",
+            "@php vendor/bin/phpunit --colors=always"
         ]
     },
     "extra": {

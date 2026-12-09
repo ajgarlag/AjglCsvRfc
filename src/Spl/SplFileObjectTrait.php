@@ -20,9 +20,9 @@ use Ajgl\Csv\Rfc\CsvRfcUtils;
  */
 trait SplFileObjectTrait
 {
-    abstract public function getCsvControl();
+    abstract public function getCsvControl(): array;
 
-    abstract public function fwrite(string $data, int $length = 0);
+    abstract public function fwrite(string $data, int $length = 0): int|false;
 
     protected function fixCsvControl(): void
     {
@@ -30,22 +30,14 @@ trait SplFileObjectTrait
         $this->setCsvControl($delimiter, $enclosure);
     }
 
-    /**
-     * @return array|false
-     */
-    #[\ReturnTypeWillChange]
-    public function fgetcsv($delimiter = ',', $enclosure = '"', $escape = '"')
+    public function fgetcsv($delimiter = ',', $enclosure = '"', $escape = '"'): array|false
     {
         CsvRfcUtils::checkGetCsvEscape($enclosure, $escape);
 
         return parent::fgetcsv($delimiter, $enclosure, $enclosure);
     }
 
-    /**
-     * @return int|false
-     */
-    #[\ReturnTypeWillChange]
-    public function fputcsv($fields, $delimiter = ',', $enclosure = '"', $escape = '\\', $eol = "\n")
+    public function fputcsv($fields, $delimiter = ',', $enclosure = '"', $escape = '\\', $eol = "\n"): int|false
     {
         CsvRfcUtils::checkPutCsvEscape($escape);
 

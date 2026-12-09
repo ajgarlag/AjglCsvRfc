@@ -20,14 +20,12 @@ class SplFileObject extends \SplFileObject
 {
     use SplFileObjectTrait;
 
-    public function __construct($filename, $open_mode = 'r', $use_include_path = false, $context = null)
+    /**
+     * @param ?resource $context
+     */
+    public function __construct(string $filename, string $open_mode = 'r', bool $use_include_path = false, $context = null)
     {
-        /* @todo drop with PHP5.4 */
-        if (\PHP_VERSION_ID < 50505 && null === $context) {
-            parent::__construct($filename, $open_mode, $use_include_path);
-        } else {
-            parent::__construct($filename, $open_mode, $use_include_path, $context);
-        }
+        parent::__construct($filename, $open_mode, $use_include_path, $context);
         $this->fixCsvControl();
     }
 }

@@ -20,13 +20,9 @@ class SplTempFileObject extends \SplTempFileObject
 {
     use SplFileObjectTrait;
 
-    public function __construct(?int $max_memory = null)
+    public function __construct(int $maxMemory = 2 * 1024 * 1024)
     {
-        if (null === $max_memory) {
-            parent::__construct();
-        } else {
-            parent::__construct($max_memory);
-        }
+        parent::__construct($maxMemory);
         $this->fixCsvControl();
     }
 }

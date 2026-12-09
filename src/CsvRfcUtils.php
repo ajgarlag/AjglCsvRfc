@@ -33,10 +33,8 @@ class CsvRfcUtils
      * @see http://php.net/manual/en/function.fputcsv.php
      *
      * @param resource $handle
-     *
-     * @return int|false the number of bytes written, or FALSE on error
      */
-    public static function fPutCsv($handle, array $fields, string $delimiter = ',', string $enclosure = '"', ?string $escape = '\\', ?string $eol = null)
+    public static function fPutCsv($handle, array $fields, string $delimiter = ',', string $enclosure = '"', ?string $escape = '\\', ?string $eol = null): int|false
     {
         self::checkPutCsvEscape($escape);
 
@@ -67,10 +65,8 @@ class CsvRfcUtils
      * @see http://php.net/manual/en/function.fgetcsv.php
      *
      * @param resource $handle
-     *
-     * @return array|false|null
      */
-    public static function fGetCsv($handle, int $length = 0, string $delimiter = ',', string $enclosure = '"', string $escape = '"')
+    public static function fGetCsv($handle, int $length = 0, string $delimiter = ',', string $enclosure = '"', string $escape = '"'): array|false
     {
         self::checkGetCsvEscape($enclosure, $escape);
 

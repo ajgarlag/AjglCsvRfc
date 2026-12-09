@@ -5,7 +5,32 @@ This project adheres to [Semantic Versioning](http://semver.org/).
 ## [Unreleased]
 
 ### Changed
-- Changed the return type of `SplFileObjectTrait::fputcsv` from `void` to no type.
+- The parameter $filename of `SplFileObject::__construct` changed from no type to a non-contravariant string.
+- The parameter $open_mode of `SplFileObject::__construct` changed from no type to a non-contravariant string.
+- The parameter $use_include_path of `SplFileObject::__construct` changed from no type to a non-contravariant bool.
+- The parameter $filename of `SplFileObject::__construct` changed from no type to string.
+- The parameter $open_mode of `SplFileObject::__construct` changed from no type to string.
+- The parameter $use_include_path of `SplFileObject::__construct` changed from no type to bool.
+- The return type of `SplFileObjectTrait::fgetcsv` changed from no type to array|false.
+- The return type of `SplFileObjectTrait::fputcsv` changed from void to the non-covariant int|false.
+- The return type of `SplFileObjectTrait::fputcsv` changed from void to int|false.
+- The return type of `SplFileObjectTrait::getCsvControl` changed from no type to array.
+- The return type of `SplFileObjectTrait::fwrite` changed from no type to int|false.
+- The return type of `SplFileObjectTrait::fgetcsv` changed from no type to array|false.
+- The return type of `SplFileObjectTrait::fputcsv` changed from void to the non-covariant int|false.
+- The return type of `SplFileObjectTrait::fputcsv` changed from void to int|false.
+- Default parameter value for parameter $max_memory of `SplTempFileObject::__construct` changed from NULL to 2097152.
+- The parameter $max_memory of `SplTempFileObject::__construct` changed from int|null to a non-contravariant int.
+- The parameter $max_memory of `SplTempFileObject::__construct` changed from int|null to int.
+- Parameter 0 of `SplTempFileObject::__construct` changed name from max_memory to maxMemory.
+- The return type of `SplFileObjectTrait::fgetcsv` changed from no type to array|false.
+- The return type of `SplFileObjectTrait::fputcsv` changed from void to the non-covariant int|false.
+- The return type of `SplFileObjectTrait::fputcsv` changed from void to int|false.
+- The return type of `CsvRfcWriteStreamFilter::filter` changed from no type to int.
+- The parameter $closing of `CsvRfcWriteStreamFilter::filter` changed from no type to a non-contravariant bool.
+- The parameter $closing of `CsvRfcWriteStreamFilter::filter` changed from no type to bool.
+- The return type of `CsvRfcUtils::fPutCsv` changed from no type to int|false.
+- The return type of `CsvRfcUtils::fGetCsv` changed from no type to array|false.
 
 ### Removed
 - Remove support for PHP <8.1
