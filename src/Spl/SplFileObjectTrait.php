@@ -37,10 +37,10 @@ trait SplFileObjectTrait
         return parent::fgetcsv($delimiter, $enclosure, $enclosure);
     }
 
-    public function fputcsv($fields, $delimiter = ',', $enclosure = '"', $escape = '\\'): void
+    public function fputcsv($fields, $delimiter = ',', $enclosure = '"', $escape = '\\', $eol = "\n"): void
     {
         CsvRfcUtils::checkPutCsvEscape($escape);
-        $this->fwrite(CsvRfcUtils::strPutCsv($fields, $delimiter, $enclosure));
+        $this->fwrite(CsvRfcUtils::strPutCsv($fields, $delimiter, $enclosure, $eol));
     }
 
     public function setCsvControl($delimiter = ',', $enclosure = '"', $escape = '"'): void
