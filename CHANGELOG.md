@@ -4,6 +4,10 @@ This project adheres to [Semantic Versioning](http://semver.org/).
 
 ## [Unreleased]
 
+### Added
+
+- Add support for custom end-of-line character in `fputcsv` functions and `SplFileObjectTrait`, used in `SplFileObject` and `SplTempFileObject` implementations.
+
 ## [0.4.0] - 2020-12-17
 
 ### Changed
