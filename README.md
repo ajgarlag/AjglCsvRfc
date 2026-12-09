@@ -183,55 +183,6 @@ ini_set('ini.auto-detect-line-endings', true);
 ```
 
 
-### Integration with `league/csv <9.0`
-
-The well known [`league/csv`](http://csv.thephpleague.com/) package provide a great object oriented API to work with CSV
-data, but as long as it leverages the default PHP implementation for CSV, versions prior to 9.0 are affected by the [#50686] bug.
-
-You can use this component with `league/csv <9.0` to produce [RFC 4180] compatible files avoiding this bug.
-
-
-#### Writer integration
-
-To integrate this component with the `league/csv` writer implementation, you can use the Stream Filter API.
-
-```php
-use Ajgl\Csv\Rfc;
-use League\Csv\Writer;
-
-CsvRfcWriteStreamFilter::register();
-$writer = Writer::createFromPath('/tmp/foobar.csv');
-if (!$writer->isActiveStreamFilter()) {
-    throw new \Exception("The Stream Filter API is not active.");
-}
-$writer->appendStreamFilter(CsvRfcWriteStreamFilter::FILTERNAME_DEFAULT);
-$writer->insertOne(array('"Hello\", World!'));
-```
-**❮ NOTE ❯**: Do not override the default writer escape character (`\`).
-
-##### Known limitations
- * The `league/csv` package does not support the Stream Filter API when the writer instance is created from a
-`SplFileObject`.
- * The `league/csv` implementation will always leverage the standard `\SplFileObject::fputcsv` to write CSV data, so the
-fix to write [RFC 4180] compatible files from `Ajgl\Csv\Rfc\Spl\SplFileObject::fputcsv` will be ignored.
-
-
-#### Reader Integration
-
-To read back the CSV data, you can leverage the standard implementation, but you MUST set the reader escape and
-enclosure characters to the same value.
-
-```php
-use League\Csv\Reader;
-
-$reader = Reader::createFromPath('/tmp/foobar.csv');
-$reader->setEscape($reader->getEnclosure());
-foreach ($reader as $row) {
-    //...
-}
-```
-
-
 License
 -------
 
