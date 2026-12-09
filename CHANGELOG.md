@@ -4,6 +4,9 @@ This project adheres to [Semantic Versioning](http://semver.org/).
 
 ## [Unreleased]
 
+### Added
+- Add support for PHP 8.2, 8.3, 8.4, 8.5 and 8.6
+
 ### Changed
 - The parameter $filename of `SplFileObject::__construct` changed from no type to a non-contravariant string.
 - The parameter $open_mode of `SplFileObject::__construct` changed from no type to a non-contravariant string.

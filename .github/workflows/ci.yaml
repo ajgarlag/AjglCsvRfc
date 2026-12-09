@@ -16,7 +16,7 @@ jobs:
 
         strategy:
             matrix:
-                php: ['8.1']
+                php: ['8.1', '8.2', '8.3', '8.4', '8.5', '8.6']
                 dependency-versions: ['highest']
                 experimental: [false]
                 include:
@@ -54,7 +54,7 @@ jobs:
             -   name: set up php
                 uses: shivammathur/setup-php@v2
                 with:
-                    php-version: '8.1'
+                    php-version: '8.6'
                     tools: composer
 
             -   name: install composer dependencies
@@ -75,7 +75,7 @@ jobs:
             -   name: set up php
                 uses: shivammathur/setup-php@v2
                 with:
-                    php-version: '8.1'
+                    php-version: '8.5'
                     tools: composer
 
             -   name: install composer dependencies
