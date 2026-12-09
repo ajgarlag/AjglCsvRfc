@@ -7,6 +7,7 @@ This project adheres to [Semantic Versioning](http://semver.org/).
 ### Added
 
 - Add support for custom end-of-line character in `fputcsv` functions and `SplFileObjectTrait`, used in `SplFileObject` and `SplTempFileObject` implementations.
+- Add support for PHP 8.1
 
 ## [0.4.0] - 2020-12-17
 
