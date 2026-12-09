@@ -24,10 +24,6 @@ jobs:
 
             -   uses: actions/checkout@v2
 
-            -   name: Conditional league/csv installation
-                if: ${{ matrix.php == '8.0' }}
-                run: composer remove --dev league/csv --no-update
-
             -   name: Validate composer.json and composer.lock
                 run: composer validate --ansi
 

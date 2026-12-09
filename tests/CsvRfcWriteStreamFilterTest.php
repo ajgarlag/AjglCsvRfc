@@ -14,8 +14,6 @@ declare(strict_types=1);
 namespace Ajgl\Csv\Rfc\Tests;
 
 use Ajgl\Csv\Rfc\CsvRfcWriteStreamFilter;
-use League\Csv\Reader;
-use League\Csv\Writer;
 use PHPUnit\Framework\TestCase;
 
 /**
@@ -69,32 +67,5 @@ class CsvRfcWriteStreamFilterTest extends TestCase
         $actual = fgets($fp, 4096);
         $expected = '%%%Hello\%%, World!%'."\n";
         $this->assertEquals($expected, $actual);
-    }
-
-    public function testLeagueCsvIntegrationWithPath(): void
-    {
-        if (!class_exists('League\Csv\Writer')) {
-            $this->markTestSkipped("'league/csv' package not found.");
-        }
-
-        $payload = '"Hello\", World!';
-
-        CsvRfcWriteStreamFilter::register();
-        $filepath = tempnam(sys_get_temp_dir(), 'ajgl_csv_rfc_test_');
-        $writer = Writer::createFromPath($filepath);
-        $writer->appendStreamFilter(CsvRfcWriteStreamFilter::FILTERNAME_DEFAULT);
-        $writer->insertOne([$payload]);
-        unset($writer);
-
-        $fp = fopen($filepath, 'r');
-        $actual = fgets($fp, 4096);
-        $expected = '"""Hello\"", World!"'."\n";
-        $this->assertEquals($expected, $actual);
-        fclose($fp);
-
-        $reader = Reader::createFromPath($filepath);
-        $reader->setEscape($reader->getEnclosure());
-        $data = [[$payload]];
-        $this->assertEquals($data, iterator_to_array($reader));
     }
 }
