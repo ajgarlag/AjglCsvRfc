@@ -4,6 +4,9 @@ This project adheres to [Semantic Versioning](http://semver.org/).
 
 ## [Unreleased]
 
+### Changed
+- Changed the return type of `SplFileObjectTrait::fputcsv` from `void` to no type.
+
 ### Removed
 - Remove support for PHP <8.1
 
