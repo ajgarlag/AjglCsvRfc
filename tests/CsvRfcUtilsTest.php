@@ -27,11 +27,11 @@ class CsvRfcUtilsTest extends TestCase
 
         $this->assertEquals(
             $expected,
-            CsvRfcUtils::strGetCsv('"Hello,World!",Hello;World!,"Hello\""World\""!","Hello\\\'World\\\'!","Hello'."\n".'World!"'."\n")
+            CsvRfcUtils::strGetCsv('"Hello,World!",Hello;World!,"Hello\""World\""!","Hello\\\'World\\\'!","Hello' . "\n" . 'World!"' . "\n")
         );
         $this->assertEquals(
             $expected,
-            CsvRfcUtils::strGetCsv('Hello,World!;"Hello;World!";"Hello\""World\""!";"Hello\\\'World\\\'!";"Hello'."\n".'World!"'."\n", ';')
+            CsvRfcUtils::strGetCsv('Hello,World!;"Hello;World!";"Hello\""World\""!";"Hello\\\'World\\\'!";"Hello' . "\n" . 'World!"' . "\n", ';')
         );
         $this->assertEquals(
             $expected,
@@ -44,7 +44,7 @@ class CsvRfcUtilsTest extends TestCase
         $expected = ['Hello,World!', 'Hello;World!', 'Hello\"World\"!', "Hello\'World\'!", "Hello\nWorld!"];
 
         $fp = fopen('php://temp', 'w+');
-        fwrite($fp, '"Hello,World!",Hello;World!,"Hello\""World\""!","Hello\\\'World\\\'!","Hello'."\n".'World!"'."\n");
+        fwrite($fp, '"Hello,World!",Hello;World!,"Hello\""World\""!","Hello\\\'World\\\'!","Hello' . "\n" . 'World!"' . "\n");
         rewind($fp);
         $this->assertEquals(
             $expected,
@@ -52,7 +52,7 @@ class CsvRfcUtilsTest extends TestCase
         );
 
         $fp = fopen('php://temp', 'w+');
-        fwrite($fp, 'Hello,World!;"Hello;World!";"Hello\""World\""!";"Hello\\\'World\\\'!";"Hello'."\n".'World!"'."\n");
+        fwrite($fp, 'Hello,World!;"Hello;World!";"Hello\""World\""!";"Hello\\\'World\\\'!";"Hello' . "\n" . 'World!"' . "\n");
         rewind($fp);
         $this->assertEquals(
             $expected,
@@ -72,11 +72,11 @@ class CsvRfcUtilsTest extends TestCase
     {
         $fields = ['Hello,World!', 'Hello;World!', 'Hello\"World\"!', "Hello\'World\'!", "Hello\nWorld!"];
         $this->assertEquals(
-            '"Hello,World!",Hello;World!,"Hello\""World\""!","Hello\\\'World\\\'!","Hello'."\n".'World!"'."\n",
+            '"Hello,World!",Hello;World!,"Hello\""World\""!","Hello\\\'World\\\'!","Hello' . "\n" . 'World!"' . "\n",
             CsvRfcUtils::strPutCsv($fields)
         );
         $this->assertEquals(
-            'Hello,World!;"Hello;World!";"Hello\""World\""!";"Hello\\\'World\\\'!";"Hello'."\n".'World!"'."\n",
+            'Hello,World!;"Hello;World!";"Hello\""World\""!";"Hello\\\'World\\\'!";"Hello' . "\n" . 'World!"' . "\n",
             CsvRfcUtils::strPutCsv($fields, ';')
         );
         $this->assertEquals(
@@ -97,7 +97,7 @@ class CsvRfcUtilsTest extends TestCase
         CsvRfcUtils::fPutCsv($fp, $fields);
         rewind($fp);
         $this->assertEquals(
-            '"Hello,World!",Hello;World!,"Hello\""World\""!","Hello\\\'World\\\'!","Hello'."\n".'World!"'."\n",
+            '"Hello,World!",Hello;World!,"Hello\""World\""!","Hello\\\'World\\\'!","Hello' . "\n" . 'World!"' . "\n",
             fread($fp, 4096)
         );
 
@@ -105,7 +105,7 @@ class CsvRfcUtilsTest extends TestCase
         CsvRfcUtils::fPutCsv($fp, $fields, ';');
         rewind($fp);
         $this->assertEquals(
-            'Hello,World!;"Hello;World!";"Hello\""World\""!";"Hello\\\'World\\\'!";"Hello'."\n".'World!"'."\n",
+            'Hello,World!;"Hello;World!";"Hello\""World\""!";"Hello\\\'World\\\'!";"Hello' . "\n" . 'World!"' . "\n",
             fread($fp, 4096)
         );
 
@@ -134,7 +134,7 @@ class CsvRfcUtilsTest extends TestCase
         $result = CsvRfcUtils::fPutCsv($fp, $fields);
         rewind($fp);
         $this->assertEquals(
-            'a'."\n",
+            'a' . "\n",
             fread($fp, 4096)
         );
         $this->assertEquals(2, $result);
@@ -143,9 +143,9 @@ class CsvRfcUtilsTest extends TestCase
     public function testDefaultEol(): void
     {
         $this->assertEquals("\n", CsvRfcUtils::getDefaultWriteEol());
-        $this->assertNull(CsvRfcUtils::setDefaultWriteEol(CsvRfcUtils::EOL_WRITE_RFC));
+        CsvRfcUtils::setDefaultWriteEol(CsvRfcUtils::EOL_WRITE_RFC);
         $this->assertEquals(CsvRfcUtils::EOL_WRITE_RFC, CsvRfcUtils::getDefaultWriteEol());
-        $this->assertNull(CsvRfcUtils::setDefaultWriteEol(CsvRfcUtils::EOL_WRITE_DEFAULT));
+        CsvRfcUtils::setDefaultWriteEol(CsvRfcUtils::EOL_WRITE_DEFAULT);
         $this->assertEquals("\n", CsvRfcUtils::getDefaultWriteEol());
     }
 
@@ -159,7 +159,7 @@ class CsvRfcUtilsTest extends TestCase
         CsvRfcUtils::fPutCsv($fp, $fields);
         rewind($fp);
         $this->assertEquals(
-            '"Hello,World!",Hello;World!,"Hello\""World\""!","Hello\\\'World\\\'!","Hello'."\n".'World!"'."\r\n",
+            '"Hello,World!",Hello;World!,"Hello\""World\""!","Hello\\\'World\\\'!","Hello' . "\n" . 'World!"' . "\r\n",
             fread($fp, 4096)
         );
 
@@ -167,7 +167,7 @@ class CsvRfcUtilsTest extends TestCase
         CsvRfcUtils::fPutCsv($fp, $fields, ';');
         rewind($fp);
         $this->assertEquals(
-            'Hello,World!;"Hello;World!";"Hello\""World\""!";"Hello\\\'World\\\'!";"Hello'."\n".'World!"'."\r\n",
+            'Hello,World!;"Hello;World!";"Hello\""World\""!";"Hello\\\'World\\\'!";"Hello' . "\n" . 'World!"' . "\r\n",
             fread($fp, 4096)
         );
 

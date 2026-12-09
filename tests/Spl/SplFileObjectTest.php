@@ -20,7 +20,7 @@ use Ajgl\Csv\Rfc\Spl\SplFileObject;
  */
 class SplFileObjectTest extends AbstractSplFileObjectTest
 {
-    protected function buildFileObject()
+    protected function buildFileObject(): SplFileObject
     {
         return new SplFileObject('php://temp', 'w+');
     }

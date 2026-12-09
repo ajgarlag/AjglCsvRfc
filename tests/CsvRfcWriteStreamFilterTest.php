@@ -41,7 +41,7 @@ class CsvRfcWriteStreamFilterTest extends TestCase
         fputcsv($fp, ['"Hello\", World!'], ',', '"');
         rewind($fp);
         $actual = fgets($fp, 4096);
-        $expected = '"""Hello\"", World!"'."\n";
+        $expected = '"""Hello\"", World!"' . "\n";
         $this->assertEquals($expected, $actual);
     }
 
@@ -53,7 +53,7 @@ class CsvRfcWriteStreamFilterTest extends TestCase
         fputcsv($fp, ['%Hello\%, World!'], ',', '%');
         rewind($fp);
         $actual = fgets($fp, 4096);
-        $expected = '%%%Hello\%%, World!%'."\n";
+        $expected = '%%%Hello\%%, World!%' . "\n";
         $this->assertEquals($expected, $actual);
     }
 
@@ -65,7 +65,7 @@ class CsvRfcWriteStreamFilterTest extends TestCase
         fputcsv($fp, ['%Hello\%, World!'], ',', '%');
         rewind($fp);
         $actual = fgets($fp, 4096);
-        $expected = '%%%Hello\%%, World!%'."\n";
+        $expected = '%%%Hello\%%, World!%' . "\n";
         $this->assertEquals($expected, $actual);
     }
 }

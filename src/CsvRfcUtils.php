@@ -22,14 +22,12 @@ use function str_getcsv;
  */
 class CsvRfcUtils
 {
-    const EOL_WRITE_DEFAULT = "\n";
-    const EOL_WRITE_RFC = "\r\n";
+    public const EOL_WRITE_DEFAULT = "\n";
+    public const EOL_WRITE_RFC = "\r\n";
 
-    private static $defaultEol = self::EOL_WRITE_DEFAULT;
+    private static string $defaultEol = self::EOL_WRITE_DEFAULT;
 
-    private function __construct()
-    {
-    }
+    private function __construct() {}
 
     /**
      * @see http://php.net/manual/en/function.fputcsv.php
@@ -38,22 +36,21 @@ class CsvRfcUtils
      *
      * @return int|false the number of bytes written, or FALSE on error
      */
-    public static function fPutCsv($handle, array $fields, string $delimiter = ',', string $enclosure = '"', ?string $escape = '\\', string $eol = null)
+    public static function fPutCsv($handle, array $fields, string $delimiter = ',', string $enclosure = '"', ?string $escape = '\\', ?string $eol = null)
     {
         self::checkPutCsvEscape($escape);
 
         $eol = self::resolveEol($eol);
         if (self::EOL_WRITE_DEFAULT !== $eol || self::hasAnyValueWithEscapeFollowedByEnclosure($fields, $enclosure)) {
             return fwrite($handle, self::strPutCsv($fields, $delimiter, $enclosure, $eol));
-        } else {
-            return fputcsv($handle, $fields, $delimiter, $enclosure);
         }
+        return fputcsv($handle, $fields, $delimiter, $enclosure);
     }
 
     private static function hasAnyValueWithEscapeFollowedByEnclosure(array $fields, string $enclosure): bool
     {
         foreach ($fields as $value) {
-            if (false !== strpos($value, '\\'.$enclosure)) {
+            if (str_contains($value, '\\' . $enclosure)) {
                 return true;
             }
         }
@@ -63,7 +60,7 @@ class CsvRfcUtils
 
     private static function resolveEol(?string $eol): string
     {
-        return null === $eol ? self::$defaultEol : (string) $eol;
+        return $eol ?? self::$defaultEol;
     }
 
     /**
@@ -112,7 +109,7 @@ class CsvRfcUtils
         $line = self::fixEnclosureEscape($enclosure, $line);
 
         if (self::EOL_WRITE_DEFAULT !== $eol) {
-            $line = rtrim($line, "\n").$eol;
+            $line = rtrim($line, "\n") . $eol;
         }
 
         return $line;
@@ -123,7 +120,7 @@ class CsvRfcUtils
      */
     public static function fixEnclosureEscape(string $enclosure, string $line): string
     {
-        return str_replace('\\'.$enclosure, '\\'.$enclosure.$enclosure, $line);
+        return str_replace('\\' . $enclosure, '\\' . $enclosure . $enclosure, $line);
     }
 
     /**
@@ -135,7 +132,7 @@ class CsvRfcUtils
             trigger_error(
                 sprintf(
                     "In writing mode, the escape char must be a backslash '\\'. "
-                        ."The given escape char '%s' will be ignored.",
+                        . "The given escape char '%s' will be ignored.",
                     $escape
                 ),
                 E_USER_WARNING
@@ -152,7 +149,7 @@ class CsvRfcUtils
             trigger_error(
                 sprintf(
                     'In reading mode, the escape and enclosure chars must be equals. '
-                        ."The given escape char '%s' will be ignored.",
+                        . "The given escape char '%s' will be ignored.",
                     $escape
                 ),
                 E_USER_WARNING

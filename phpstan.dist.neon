@@ -1,0 +1,9 @@
+includes:
+    - vendor/phpstan/phpstan/conf/bleedingEdge.neon
+
+parameters:
+    excludePaths:
+        - vendor/*
+    level: 0
+    paths:
+        - .

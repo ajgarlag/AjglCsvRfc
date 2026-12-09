@@ -33,7 +33,7 @@ abstract class AbstractSplFileObjectTest extends TestCase
 
     public function testCsvIteration(): void
     {
-        $this->fileObject->fwrite('"Hello,World!",Hello;World!,"Hello\""World\""!","Hello\\\'World\\\'!","Hello'."\n".'World!"'."\n");
+        $this->fileObject->fwrite('"Hello,World!",Hello;World!,"Hello\""World\""!","Hello\\\'World\\\'!","Hello' . "\n" . 'World!"' . "\n");
         $this->fileObject->rewind();
         $this->fileObject->setFlags(SplFileObject::READ_CSV | SplFileObject::READ_AHEAD | SplFileObject::SKIP_EMPTY);
         $expected = [['Hello,World!', 'Hello;World!', 'Hello\"World\"!', "Hello\'World\'!", "Hello\nWorld!"]];
@@ -46,7 +46,7 @@ abstract class AbstractSplFileObjectTest extends TestCase
 
     public function testFreadcsv(): void
     {
-        $this->fileObject->fwrite('"Hello,World!",Hello;World!,"Hello\""World\""!","Hello\\\'World\\\'!","Hello'."\n".'World!"'."\n");
+        $this->fileObject->fwrite('"Hello,World!",Hello;World!,"Hello\""World\""!","Hello\\\'World\\\'!","Hello' . "\n" . 'World!"' . "\n");
         $this->fileObject->rewind();
         $this->assertEquals(['Hello,World!', 'Hello;World!', 'Hello\"World\"!', "Hello\'World\'!", "Hello\nWorld!"], $this->fileObject->fgetcsv());
     }
@@ -55,16 +55,8 @@ abstract class AbstractSplFileObjectTest extends TestCase
     {
         $this->fileObject->fputcsv(['Hello,World!', 'Hello;World!', 'Hello\"World\"!', "Hello\'World\'!", "Hello\nWorld!"]);
         $this->fileObject->rewind();
-        /* @todo drop with PHP5.4 */
-        if (\PHP_VERSION_ID < 50511) {
-            $content = '';
-            while (!$this->fileObject->eof()) {
-                $content .= $this->fileObject->fgets();
-            }
-        } else {
-            $content = $this->fileObject->fread(4096);
-        }
-        $this->assertEquals('"Hello,World!",Hello;World!,"Hello\""World\""!","Hello\\\'World\\\'!","Hello'."\n".'World!"'."\n", $content);
+        $content = $this->fileObject->fread(4096);
+        $this->assertEquals('"Hello,World!",Hello;World!,"Hello\""World\""!","Hello\\\'World\\\'!","Hello' . "\n" . 'World!"' . "\n", $content);
     }
 
     /**
