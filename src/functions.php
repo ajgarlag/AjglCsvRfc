@@ -17,10 +17,8 @@ namespace Ajgl\Csv\Rfc;
  * @see http://php.net/manual/en/function.fputcsv.php
  *
  * @param resource $handle
- *
- * @return int|false the number of bytes written, or FALSE on error
  */
-function fputcsv($handle, array $fields, string $delimiter = ',', string $enclosure = '"', string $escape = '\\')
+function fputcsv($handle, array $fields, string $delimiter = ',', string $enclosure = '"', string $escape = '\\'): int|false
 {
     return CsvRfcUtils::fPutCsv($handle, $fields, $delimiter, $enclosure, $escape);
 }
@@ -29,10 +27,8 @@ function fputcsv($handle, array $fields, string $delimiter = ',', string $enclos
  * @see http://php.net/manual/en/function.fgetcsv.php
  *
  * @param resource $handle
- *
- * @return array|false|null
  */
-function fgetcsv($handle, int $length = 0, string $delimiter = ',', string $enclosure = '"', string $escape = '"')
+function fgetcsv($handle, int $length = 0, string $delimiter = ',', string $enclosure = '"', string $escape = '"'): array|false
 {
     return CsvRfcUtils::fGetCsv($handle, $length, $delimiter, $enclosure, $escape);
 }

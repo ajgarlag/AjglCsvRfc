@@ -11,6 +11,6 @@ return RectorConfig::configure()
     ])
 
     ->withPhpSets()
-    ->withPreparedSets(deadCode: true, codeQuality: true)
-    ->withTypeCoverageLevel(28)
+    ->withPreparedSets(deadCode: true, codeQuality: true, typeDeclarations: true)
+    ->withComposerBased(phpunit: true)
 ;

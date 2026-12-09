@@ -42,12 +42,8 @@ class CsvRfcWriteStreamFilter extends \php_user_filter
      * @param resource $in
      * @param resource $out
      * @param int      $consumed
-     * @param bool     $closing
-     *
-     * @return int
      */
-    #[\ReturnTypeWillChange]
-    public function filter($in, $out, &$consumed, $closing)
+    public function filter($in, $out, &$consumed, bool $closing): int
     {
         $enclosure = $this->resolveEnclosure();
 
