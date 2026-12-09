@@ -4,6 +4,9 @@ This project adheres to [Semantic Versioning](http://semver.org/).
 
 ## [Unreleased]
 
+### Removed
+- Remove support for PHP <8.1
+
 ## [0.4.1] - 2026-12-08
 
 ### Added
