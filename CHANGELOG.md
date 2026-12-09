@@ -4,6 +4,8 @@ This project adheres to [Semantic Versioning](http://semver.org/).
 
 ## [Unreleased]
 
+## [0.4.1] - 2026-12-08
+
 ### Added
 
 - Add support for custom end-of-line character in `fputcsv` functions and `SplFileObjectTrait`, used in `SplFileObject` and `SplTempFileObject` implementations.
@@ -44,7 +46,8 @@ This project adheres to [Semantic Versioning](http://semver.org/).
   - `SplFileObject::fputcsv`
   - `SplFileObject::setCsvControl`
 
-[unreleased]: https://github.com/ajgarlag/AjglCsvRfc/compare/0.4.0...master
+[unreleased]: https://github.com/ajgarlag/AjglCsvRfc/compare/0.4.1...HEAD
+[0.4.1]: https://github.com/ajgarlag/AjglCsvRfc/compare/0.4.0...0.4.1
 [0.4.0]: https://github.com/ajgarlag/AjglCsvRfc/compare/0.3.0...0.4.0
 [0.3.0]: https://github.com/ajgarlag/AjglCsvRfc/compare/0.2.0...0.3.0
 [0.2.0]: https://github.com/ajgarlag/AjglCsvRfc/compare/0.1.0...0.2.0
