@@ -38,11 +38,10 @@ class CsvRfcUtils
     {
         self::checkPutCsvEscape($escape);
 
-        $eol = self::resolveEol($eol);
-        if (self::EOL_WRITE_DEFAULT !== $eol || self::hasAnyValueWithEscapeFollowedByEnclosure($fields, $enclosure)) {
-            return fwrite($handle, self::strPutCsv($fields, $delimiter, $enclosure, $eol));
+        if (self::hasAnyValueWithEscapeFollowedByEnclosure($fields, $enclosure)) {
+            return fwrite($handle, self::strPutCsv($fields, $delimiter, $enclosure, $eol ?? self::$defaultEol));
         }
-        return fputcsv($handle, $fields, $delimiter, $enclosure);
+        return fputcsv($handle, $fields, $delimiter, $enclosure, $escape ?? '\\', $eol ?? self::$defaultEol);
     }
 
     private static function hasAnyValueWithEscapeFollowedByEnclosure(array $fields, string $enclosure): bool
@@ -54,11 +53,6 @@ class CsvRfcUtils
         }
 
         return false;
-    }
-
-    private static function resolveEol(?string $eol): string
-    {
-        return $eol ?? self::$defaultEol;
     }
 
     /**
@@ -153,13 +147,29 @@ class CsvRfcUtils
         }
     }
 
+    #[\Deprecated(since: '0.5.0')]
     public static function setDefaultWriteEol(string $eol): void
     {
+        trigger_deprecation(
+            'ajgl/csv-rfc',
+            '0.5.0',
+            'The method %s is deprecated.',
+            __METHOD__
+        );
+
         self::$defaultEol = $eol;
     }
 
+    #[\Deprecated(since: '0.5.0')]
     public static function getDefaultWriteEol(): string
     {
+        trigger_deprecation(
+            'ajgl/csv-rfc',
+            '0.5.0',
+            'The method %s is deprecated.',
+            __METHOD__
+        );
+
         return self::$defaultEol;
     }
 }
