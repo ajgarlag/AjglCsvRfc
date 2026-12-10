@@ -18,7 +18,7 @@ use Ajgl\Csv\Rfc\Spl\SplTempFileObject;
 /**
  * @author Antonio J. García Lagar <aj@garcialagar.es>
  */
-class SplTempFileObjectTest extends AbstractSplFileObjectTest
+class SplTempFileObjectTest extends SplFileObjectTestCase
 {
     protected function buildFileObject(): SplTempFileObject
     {

@@ -19,7 +19,7 @@ use SplFileObject;
 /**
  * @author Antonio J. García Lagar <aj@garcialagar.es>
  */
-abstract class AbstractSplFileObjectTest extends TestCase
+abstract class SplFileObjectTestCase extends TestCase
 {
     /**
      * @var \SplFileObject
